@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management List</title>
+    <style>
+        h1 {
+            background-color: rgb(156, 116, 194);
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #aaa;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: rgb(156, 116, 194);
+        }
+        .input
+        {
+            margin-left: 500px;
+            margin-top: 100px;
+
+        }
+       #table1{
+        margin-top: 60px;
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Student Management List</h1>
+
+<div class="input">
+    <label for="name">Student Name:</label>
+    <input type="text" id="name" placeholder="Enter student name"><br><br>
+    <br>
+
+    <label for="rollno">Roll No :</label>
+    <input type="number" id="rollno" placeholder="Enter roll no"><br><br>
+    <br>
+
+    <label for="grade">Grade:</label>
+    <input type="text" id="grade" placeholder="Enter grade"><br><br>
+    <br>
+
+    <label for="subject">Subject:</label>
+    <input type="text" id="subject" placeholder="Enter subject"><br><br>
+    <br>
+    <br>
+
+    <button onclick="addStudent()">Add Student</button>
+
+    </div>
+
+    <table id="table1">
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Roll No</th>
+                <th>Grade</th>
+                <th>Subject</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="studentbody"></tbody>
+    </table>
+
+</body>
+<script>
+    function addStudent() {
+         let name = document.getElementById('name').value.trim();
+            let rollno = document.getElementById('rollno').value.trim();
+            let grade = document.getElementById('grade').value.trim();
+            let subject = document.getElementById('subject').value.trim();
+
+
+        if (name === "" || rollno === "" || grade === "" || subject === "") {
+                alert("Please enter your Name, Roll No, Grade, and Subject.");
+                return;
+            }
+
+            let table = document.getElementById("studentbody");
+            let row = table.insertRow();
+
+
+            let cell1 = row.insertCell(0);
+            let cell2 = row.insertCell(1);
+            let cell3 = row.insertCell(2);
+            let cell4 = row.insertCell(3);
+            let cell5 = row.insertCell(4);
+
+
+        cell1.innerHTML = name;
+        cell2.innerHTML = rollno;
+        cell3.innerHTML = grade;
+        cell4.innerHTML = subject;
+         cell5.innerHTML = "<button onclick='deleteRow(this)'>Delete</button>";
+ 
+
+            document.getElementById('name').value = "";
+            document.getElementById('rollno').value = "";
+            document.getElementById('grade').value = "";
+            document.getElementById('subject').value = ""; 
+    }
+
+     function deleteRow(btn) {
+            let row = btn.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+
+</script>
+</html>
